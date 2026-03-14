@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Chamados - Atile</title>
+</head>
+
+<body>
+    <h1>Gestão de Chamados Técnicos</h1>
+    <div id="feedback"></div>
+    <hr>
+    <h2>Novo Chamado</h2>
+    <form id="ticketForm">
+        <div>
+            <label for="title">Título do Problema:</label><br>
+            <input type="text" id="title" required>
+        </div>
+        <br>
+        <div>
+            <label for="description">Descrição Detalhada:</label><br>
+            <textarea id="description" rows="3" required></textarea>
+        </div>
+        <br>
+        <button type="submit">Criar Chamado</button>
+    </form>
+    <hr>
+    <h2>Chamados Existentes</h2>
+    <div id="ticketsList">
+        <p>A carregar chamados...</p>
+    </div>
+    <script src="env.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
