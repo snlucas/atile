@@ -22,30 +22,30 @@ public class TicketController {
 
     @PostMapping
     public ResponseEntity<Ticket> createNewTicket(@RequestBody TicketRequestDTO requestDTO) {
-        Ticket created = service.criar(requestDTO.getTitle(), requestDTO.getDescription());
+        Ticket created = service.create(requestDTO.getTitle(), requestDTO.getDescription());
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @GetMapping 
+    @GetMapping
     public ResponseEntity<List<Ticket>> listAll() {
         return ResponseEntity.ok(service.listAll());
     }
 
-    @GetMapping("/{id}") 
+    @GetMapping("/{id}")
     public ResponseEntity<Ticket> detailTicket(@PathVariable Long id) {
         return service.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PutMapping("/{id}") 
+    @PutMapping("/{id}")
     public ResponseEntity<Ticket> updateStatus(@PathVariable Long id, @RequestParam TicketStatus status) {
         return service.updateStatus(id, status)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping("/{id}") 
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTicket(@PathVariable Long id) {
         if (service.delete(id)) {
             return ResponseEntity.noContent().build();
