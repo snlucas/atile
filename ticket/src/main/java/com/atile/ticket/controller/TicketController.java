@@ -3,6 +3,7 @@ package com.atile.ticket.controller;
 import com.atile.ticket.model.Ticket;
 import com.atile.ticket.model.TicketStatus;
 import com.atile.ticket.service.TicketService;
+import com.atile.ticket.dto.TicketRequestDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,9 +20,9 @@ public class TicketController {
         this.service = service;
     }
 
-    @PostMapping 
-    public ResponseEntity<Ticket> createNewTicket(@RequestBody Ticket request) {
-        Ticket created = service.create(request.getTitle(), request.getDescription());
+    @PostMapping
+    public ResponseEntity<Ticket> createNewTicket(@RequestBody TicketRequestDTO requestDTO) {
+        Ticket created = service.criar(requestDTO.getTitle(), requestDTO.getDescription());
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
