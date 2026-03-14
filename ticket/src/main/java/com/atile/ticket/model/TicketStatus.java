@@ -1,4 +1,4 @@
-package com.atile.tickets.model;
+package com.atile.ticket.model;
 
 public enum TicketStatus {
     OPEN, IN_PROGRESS, CLOSED

@@ -1,6 +1,6 @@
-package com.atile.tickets.repository;
+package com.atile.ticket.repository;
 
-import com.atile.tickets.model.Ticket;
+import com.atile.ticket.model.Ticket;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

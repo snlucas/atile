@@ -1,4 +1,4 @@
-package com.atile.tickets.model;
+package com.atile.ticket.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
